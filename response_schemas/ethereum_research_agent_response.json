@@ -1,0 +1,24 @@
+{
+  "agent_name": "Ethereum Research Agent",
+  "agent_id": "6998a2bce93837bc5486dff6",
+  "description": "Searches the web for latest Ethereum price movements, market sentiment analysis, major ecosystem events, protocol upgrades, regulatory news, and whale activity from the past 24 hours",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "price_analysis": "string",
+    "market_sentiment": "string",
+    "ecosystem_events": "string",
+    "protocol_upgrades": "string",
+    "regulatory_news": "string",
+    "whale_activity": "string"
+  },
+  "example_response": {
+    "price_analysis": "Current ETH price, 24h change, support/resistance levels, volume",
+    "market_sentiment": "Overall market mood, Fear & Greed Index, social sentiment",
+    "ecosystem_events": "DeFi updates, NFT movements, L2 developments, partnerships",
+    "protocol_upgrades": "Core protocol changes, EIPs, upcoming upgrades",
+    "regulatory_news": "Government actions, regulatory developments",
+    "whale_activity": "Large transactions, wallet movements, exchange flows"
+  }
+}

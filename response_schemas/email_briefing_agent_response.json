@@ -1,0 +1,27 @@
+{
+  "agent_name": "Email Briefing Agent",
+  "agent_id": "6998a2d4e93837bc5486e000",
+  "description": "Synthesizes research into a structured daily briefing email with key news summary, price analysis, sentiment gauge, major events, and a clear buy/hold/sell signal with reasoning, then sends via Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "has_module_outputs": false,
+  "response_schema": {
+    "signal": "string",
+    "confidence": "string",
+    "subject_line": "string",
+    "briefing_summary": "string",
+    "signal_reasoning": "string",
+    "email_sent": "boolean",
+    "full_briefing": "string"
+  },
+  "example_response": {
+    "signal": "The investment signal: BUY, HOLD, or SELL",
+    "confidence": "Signal confidence level: High, Medium, or Low",
+    "subject_line": "Email subject line used",
+    "briefing_summary": "Brief one-line summary of the briefing",
+    "signal_reasoning": "Detailed reasoning for the signal choice",
+    "email_sent": false,
+    "full_briefing": "The complete briefing email content that was sent"
+  }
+}

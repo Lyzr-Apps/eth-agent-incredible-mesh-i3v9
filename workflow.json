@@ -1,0 +1,61 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Scheduled/Manual Trigger",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Ethereum Briefing Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "6998a2e844e76e643b8ffaa8",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "agent_type": "manager"
+      },
+      {
+        "id": "research_agent",
+        "type": "Agent",
+        "label": "Ethereum Research Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6998a2bce93837bc5486dff6",
+        "model": "sonar-pro",
+        "provider": "perplexity",
+        "agent_type": "sub-agent"
+      },
+      {
+        "id": "email_agent",
+        "type": "Agent",
+        "label": "Email Briefing Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6998a2d4e93837bc5486e000",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "agent_type": "sub-agent",
+        "tools": ["GMAIL_SEND_EMAIL"]
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Email Delivered",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "research_agent" },
+      { "source": "manager_agent", "target": "email_agent" },
+      { "source": "email_agent", "target": "output_node" }
+    ]
+  },
+  "schedule": {
+    "schedule_id": "6998a2ee399dfadeac37d224",
+    "cron_expression": "0 8 * * *",
+    "timezone": "UTC",
+    "next_run": "2026-02-21T08:00:00Z"
+  }
+}

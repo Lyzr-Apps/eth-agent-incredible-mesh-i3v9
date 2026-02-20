@@ -1,0 +1,28 @@
+{
+  "agent_name": "Ethereum Briefing Coordinator",
+  "agent_id": "6998a2e844e76e643b8ffaa8",
+  "description": "Coordinates the daily Ethereum briefing workflow \u2014 delegates research to the research sub-agent, passes findings to the email sub-agent, and ensures the final briefing is synthesized and delivered",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "signal": "string",
+    "confidence": "string",
+    "briefing_summary": "string",
+    "signal_reasoning": "string",
+    "email_sent": "boolean",
+    "email_recipient": "string",
+    "full_briefing": "string"
+  },
+  "example_response": {
+    "status": "Workflow completion status",
+    "signal": "The investment signal: BUY, HOLD, or SELL",
+    "confidence": "Signal confidence level",
+    "briefing_summary": "One-line summary of the briefing",
+    "signal_reasoning": "Reasoning for the signal",
+    "email_sent": false,
+    "email_recipient": "The email address the briefing was sent to",
+    "full_briefing": "The complete briefing content"
+  }
+}

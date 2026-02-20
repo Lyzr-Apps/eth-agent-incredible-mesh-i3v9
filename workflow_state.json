@@ -1,0 +1,37 @@
+{
+  "agents": {
+    "ethereum_briefing_coordinator": {
+      "agent_id": "6998a2e844e76e643b8ffaa8",
+      "type": "manager",
+      "name": "Ethereum Briefing Coordinator",
+      "model": "gpt-4.1",
+      "provider": "openai"
+    },
+    "ethereum_research_agent": {
+      "agent_id": "6998a2bce93837bc5486dff6",
+      "type": "sub-agent",
+      "name": "Ethereum Research Agent",
+      "model": "sonar-pro",
+      "provider": "perplexity"
+    },
+    "email_briefing_agent": {
+      "agent_id": "6998a2d4e93837bc5486e000",
+      "type": "sub-agent",
+      "name": "Email Briefing Agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": ["GMAIL_SEND_EMAIL"]
+    }
+  },
+  "schedule": {
+    "schedule_id": "6998a2ee399dfadeac37d224",
+    "agent_id": "6998a2e844e76e643b8ffaa8",
+    "cron_expression": "0 8 * * *",
+    "timezone": "UTC",
+    "status": "active"
+  },
+  "workflow": {
+    "pattern": "manager-subagent",
+    "trigger": "scheduled + manual"
+  }
+}
